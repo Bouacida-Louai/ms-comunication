@@ -28,7 +28,6 @@ public class AddressController {
     @GetMapping("/address/{employeeId}")
     public ResponseEntity<AddressResponse> getAddressByEmployeeId(@PathVariable int employeeId){
 
-
         org.sid.addressservice.model.Address address = addresseService.getAddressByEmployeeId(employeeId);
         AddressResponse addressResponse = addresseMapper.toAddressDto(address);
         return ResponseEntity.ok(addressResponse);

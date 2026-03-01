@@ -3,6 +3,7 @@ package org.sid.employeeservice.controller;
 import jdk.jfr.Registered;
 import org.sid.employeeservice.AddressResponse;
 import org.sid.employeeservice.Employee;
+import org.sid.employeeservice.client.AddressClient;
 import org.sid.employeeservice.dtos.EmployeeResponse;
 import org.sid.employeeservice.mapper.EmployeeMapper;
 import org.sid.employeeservice.repositories.EmpRepository;
@@ -24,19 +25,20 @@ public class EmpController {
 
     private final EmplyeeService emplyeeService;
     private final EmployeeMapper employeeMapper;
-    private final WebClient webClient;
+    private final AddressClient addressClient;
+//    private final WebClient webClient;
 
-//    @Value("${address-service.base-url}")
-//    private String baseUrl;
+    @Value("${address-service.base-url}")
+    private String baseUrl;
 
 //    private final RestTemplate restTemplate;
 
 
 
-    public EmpController(EmplyeeService emplyeeService, EmployeeMapper employeeMapper, WebClient webClient) {
+    public EmpController(EmplyeeService emplyeeService, EmployeeMapper employeeMapper, AddressClient addressClient) {
         this.emplyeeService = emplyeeService;
         this.employeeMapper = employeeMapper;
-        this.webClient = webClient;
+        this.addressClient = addressClient;
     }
 
     @GetMapping("/employees/{id}")
@@ -46,12 +48,8 @@ public class EmpController {
 
         Employee employee = emplyeeService.getEmployeeById(id);
          EmployeeResponse employeeResponse=employeeMapper.toEmployeeDto(employee);
-        AddressResponse addressResponse = webClient.get()
-                .uri("/address/{id}", id)
-                .accept(MediaType.APPLICATION_JSON)
-                .retrieve()
-                .bodyToMono(AddressResponse.class)
-                .block();
+        AddressResponse addressResponse = addressClient.getAddressByEmployeeId(id);
+
         employeeResponse.setAddressResponse(addressResponse);
          return new ResponseEntity<>(employeeResponse, HttpStatus.OK);
 
