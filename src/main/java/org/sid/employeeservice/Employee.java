@@ -16,6 +16,7 @@ public class Employee {
     @Column(name = "bloodgroup")
     private String bloodgroup;
 
+
     public int getId() {
         return id;
     }
@@ -47,4 +48,6 @@ public class Employee {
     public void setBloodgroup(String bloodgroup) {
         this.bloodgroup = bloodgroup;
     }
+
+
 }
